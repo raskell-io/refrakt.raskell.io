@@ -5,11 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="color-scheme" content="light dark">
     {%- block meta %}
-    {%- if page.title %}{% set page_title = page.title ~ " · " ~ config.title %}
-    {%- elif section.title and not section.path == "/" %}{% set page_title = section.title ~ " · " ~ config.title %}
+    {%- if page?.title %}{% set page_title = page?.title ~ " · " ~ config.title %}
+    {%- elif section?.title and not section?.path == "/" %}{% set page_title = section?.title ~ " · " ~ config.title %}
     {%- else %}{% set page_title = config.title ~ ": " ~ config.extra.pitch %}{% endif %}
-    {%- set page_description = page.description | default(value=section.description | default(value=config.description)) %}
-    {%- set page_url = page.permalink | default(value=section.permalink | default(value=config.base_url)) %}
+    {%- set page_description = page?.description | default(value=section?.description | default(value=config.description)) %}
+    {%- set page_url = page?.permalink | default(value=section?.permalink | default(value=config.base_url)) %}
     <title>{{ page_title }}</title>
     <meta name="description" content="{{ page_description }}">
     <meta name="keywords" content="{{ config.extra.keywords }}">
@@ -94,7 +94,7 @@
             <a class="brand" href="{{ get_url(path='/') }}"><img src="{{ get_url(path='img/logo.svg') }}" alt="" width="28" height="28">Refrakt</a>
             <nav class="nav" aria-label="Main">
                 {%- for link in config.extra.nav_links %}
-                <a href="{{ link.url }}"{% if current_path and current_path is starting_with(link.url) %} aria-current="page"{% endif %}>{{ link.name }}</a>
+                <a href="{{ link.url }}"{% if current_path and current_path is starting_with(pat=link.url) %} aria-current="page"{% endif %}>{{ link.name }}</a>
                 {%- endfor %}
                 <a href="{{ config.extra.github }}">GitHub</a>
                 <button class="theme-toggle" type="button" aria-label="Switch between light and dark theme" onclick="toggleTheme()">

@@ -41,8 +41,8 @@
             <figure class="terminal">
                 <div class="terminal-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span>blog</span></div>
 {{ "```sh
-refrakt gen resource posts \
-  title:string body:text \
+refrakt gen resource posts \\
+  title:string body:text \\
   published:bool
 ```" | markdown | safe }}
             </figure>
@@ -90,9 +90,9 @@ refrakt gen resource posts \
                     <p class="tour-text">{{ step.text }}</p>
                     <div class="tour-code">
                         <p class="file">{{ step.file }}</p>
-                        {{ "```gleam
+                        {{ ("```gleam
 " ~ step.code ~ "
-```" | markdown | safe }}
+```") | markdown | safe }}
                     </div>
                 </div>
                 {%- endfor %}

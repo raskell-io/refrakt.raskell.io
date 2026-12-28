@@ -357,36 +357,37 @@ pre {
 }
 
 // Token colours for giallo's class-based highlighting (same in both themes:
-// code always sits on the dark surface)
-.z-comment {
+// code always sits on the dark surface). The classes are numbered per colour of
+// the "light" theme in the config: 1 constant, 2 string, 5 comment, 6 name,
+// 8 keyword, 9 variable. Check them against giallo-light.css after changing
+// that theme or updating Zola.
+.z-l-5 {
     color: #9a9a9a;
     font-style: italic;
 }
 
-.z-keyword,
-.z-storage {
+.z-l-8 {
     color: #{$pink};
 }
 
-.z-entity {
+.z-l-6 {
     color: #9ce7ff;
 }
 
-.z-string {
+.z-l-2 {
     color: #c8ffa7;
 }
 
-.z-constant,
-.z-support {
+.z-l-1 {
     color: #ffd596;
 }
 
-.z-variable {
+.z-l-9 {
     color: #{$gleam-text};
 }
 
 // Shell: keep arguments plain so commands read as commands
-code[data-lang="shellscript"] .z-string {
+code[data-lang="shellscript"] .z-l-2 {
     color: inherit;
 }
 
